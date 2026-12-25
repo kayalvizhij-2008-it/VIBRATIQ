@@ -21,9 +21,10 @@ function prefersReduced() {
 function useStageHeight() {
   const pick = () => {
     if (typeof window === 'undefined') return 600;
-    if (window.innerWidth < 640) return 360;
-    if (window.innerWidth < 1024) return 470;
-    return 600;
+    if (window.innerWidth < 640) return 340;
+    if (window.innerWidth < 1024) return 430;
+    if (window.innerWidth < 1440) return 470;
+    return 500;
   };
   const [h, setH] = useState(pick);
   useEffect(() => {
@@ -214,7 +215,7 @@ export default function LandingHero() {
 
   const deck = (
     <div className="w-full">
-      <div className="relative min-h-[212px]">
+      <div className="relative min-h-[186px] sm:min-h-[176px]">
         <AnimatePresence mode="wait" initial={false}>
           {current && (
             <motion.article
@@ -222,32 +223,38 @@ export default function LandingHero() {
               initial={{ opacity: 0, x: 26, y: 10, scale: 0.97 }}
               animate={{ opacity: 1, x: 0, y: 0, scale: 1, transition: { duration: reduce ? 0 : 1.05, ease: EASE } }}
               exit={{ opacity: 0, x: -20, y: -6, scale: 0.975, transition: { duration: reduce ? 0 : 0.6, ease: 'easeInOut' } }}
-              className="pointer-events-auto w-full max-w-[330px] rounded-2xl border p-4 backdrop-blur-md"
+              className="pointer-events-auto w-full rounded-2xl border p-4 backdrop-blur-md"
               style={{
                 borderColor: `${current.color}55`,
-                background: 'linear-gradient(155deg, rgba(34,17,38,0.90), rgba(14,9,18,0.94))',
+                background: 'linear-gradient(155deg, rgba(34,17,38,0.92), rgba(14,9,18,0.95))',
                 boxShadow: `0 22px 55px rgba(0,0,0,0.55), inset 0 1px 0 rgba(235,207,166,0.10), 0 0 34px ${current.color}26`,
               }}
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10px] font-semibold tracking-[0.18em]" style={{ color: current.color }}>{current.n} · {current.kicker}</span>
-                <span className="h-1.5 w-1.5 rounded-full" style={{ background: current.color, boxShadow: `0 0 10px ${current.color}` }} />
+              <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.82fr)] sm:gap-4">
+                <div className="min-w-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] font-semibold tracking-[0.18em]" style={{ color: current.color }}>{current.n} · {current.kicker}</span>
+                    <span className="h-1.5 w-1.5 rounded-full" style={{ background: current.color, boxShadow: `0 0 10px ${current.color}` }} />
+                  </div>
+                  <h3 className="mt-2 font-display text-[16px] font-semibold leading-snug tracking-wide text-offwhite">{current.title}</h3>
+                  <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">{current.body}</p>
+                </div>
+                <div className="flex min-w-0 flex-col justify-between gap-3">
+                  <CardGlyph kind={current.glyph} color={current.color} s={s} d={d} params={params} />
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-offwhite/5 pt-2.5 font-mono text-[9.5px] text-muted">
+                    {current.stats.map(([k, v]) => (<span key={k} className="whitespace-nowrap">{k}: <span className="text-offwhite/90">{v}</span></span>))}
+                  </div>
+                  <button type="button" onClick={() => sim.setPage(current.to)} className="btn w-full justify-center px-3 py-2 text-[10px]" style={{ borderColor: `${current.color}66`, color: current.color }}>
+                    {current.cta} <ArrowUpRight size={12} />
+                  </button>
+                </div>
               </div>
-              <h3 className="mt-2 font-display text-[17px] font-semibold leading-snug tracking-wide text-offwhite">{current.title}</h3>
-              <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">{current.body}</p>
-              <div className="mt-3"><CardGlyph kind={current.glyph} color={current.color} s={s} d={d} params={params} /></div>
-              <div className="mt-3 flex items-center gap-3 border-t border-offwhite/5 pt-2.5 font-mono text-[9.5px] text-muted">
-                {current.stats.map(([k, v]) => (<span key={k}>{k}: <span className="text-offwhite/90">{v}</span></span>))}
-              </div>
-              <button type="button" onClick={() => sim.setPage(current.to)} className="btn mt-3 w-full justify-center px-3 py-2 text-[10px]" style={{ borderColor: `${current.color}66`, color: current.color }}>
-                {current.cta} <ArrowUpRight size={12} />
-              </button>
             </motion.article>
           )}
         </AnimatePresence>
       </div>
       {/* secondary positions: earlier cards become compact tabs */}
-      <div className="mt-2.5 flex max-w-[330px] flex-wrap items-center gap-1.5">
+      <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
         {cards.map((c, i) => {
           const st = i === idx ? 'active' : i < idx ? 'past' : 'next';
           return (
@@ -278,9 +285,9 @@ export default function LandingHero() {
       <div className="pointer-events-none absolute inset-0 opacity-[0.5]" style={{ backgroundImage: 'linear-gradient(rgba(207,169,138,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(207,169,138,0.07) 1px, transparent 1px)', backgroundSize: '48px 48px', maskImage: 'radial-gradient(ellipse at 60% 40%, black 20%, transparent 78%)', WebkitMaskImage: 'radial-gradient(ellipse at 60% 40%, black 20%, transparent 78%)' }} />
       <div className="pointer-events-none absolute -right-24 top-1/4 h-[420px] w-[420px] rounded-full blur-3xl" style={{ background: 'rgba(201,118,74,0.14)' }} />
 
-      <div className="relative z-10 grid gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-7 lg:p-8">
+      <div className="relative z-10 grid grid-cols-[minmax(0,1fr)] gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)] lg:items-start lg:gap-7 lg:p-8">
         {/* ---------- Copy column ---------- */}
-        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0 : 1.3, ease: EASE }}>
+        <motion.div className="min-w-0" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0 : 1.3, ease: EASE }}>
           <div className="flex flex-wrap items-center gap-2">
             <span className="chip border-champagne/30 bg-obsidian/60 text-champagne">INTELLIGENT VIBRATION ENERGY HARVESTING</span>
             <DataTag kind="SIMULATED" />
@@ -323,7 +330,7 @@ export default function LandingHero() {
         </motion.div>
 
         {/* ---------- Truck stage column ---------- */}
-        <div className="relative">
+        <div className="relative min-w-0">
           <div ref={stageLayer} className="will-change-transform">
             <div className="relative">
               <TruckStage
@@ -339,12 +346,13 @@ export default function LandingHero() {
                 onSelect={sim.selectComponent}
                 onClear={sim.clearSelection}
                 parallaxRef={parallaxRef}
+                showHud={false}
                 height={stageH}
               />
 
               {/* top-left labels */}
-              <div className="pointer-events-none absolute left-3 top-3 z-20 flex flex-wrap items-center gap-1.5">
-                <span className="chip border-emerald/40 bg-obsidian/75 text-electric"><span className="h-1.5 w-1.5 rounded-full bg-emerald shadow-[0_0_8px_#C9764A]" /> SIMULATED DIGITAL TWIN</span>
+              <div className="pointer-events-none absolute left-3 top-3 z-20 flex max-w-[42%] flex-wrap items-center gap-1.5 sm:max-w-[52%]">
+                <span className="chip hidden border-emerald/40 bg-obsidian/75 text-electric sm:inline-flex"><span className="h-1.5 w-1.5 rounded-full bg-emerald shadow-[0_0_8px_#C9764A]" /> SIMULATED DIGITAL TWIN</span>
                 <Badge color={d.scenarioInfo.color}>{d.scenarioInfo.label.toUpperCase()}</Badge>
                 {ui.xray && <Badge color={PALETTE.gold}>X-RAY</Badge>}
               </div>
@@ -352,19 +360,19 @@ export default function LandingHero() {
               {/* top-right: truck controls */}
               <div className="absolute right-3 top-3 z-20 flex flex-wrap items-center justify-end gap-1.5">
                 <button type="button" title={sim.running ? 'Pause twin' : 'Play twin'} aria-label={sim.running ? 'Pause twin' : 'Play twin'} className="btn px-2 py-1.5 text-[9px]" onClick={() => sim.toggleRun()}>
-                  {sim.running ? <Pause size={11} /> : <Play size={11} />} {sim.running ? 'PAUSE' : 'PLAY'}
+                  {sim.running ? <Pause size={11} /> : <Play size={11} />} <span className="hidden sm:inline">{sim.running ? 'PAUSE' : 'PLAY'}</span>
                 </button>
-                <button type="button" title="Reset camera" className="btn px-2 py-1.5 text-[9px]" onClick={() => sim.setCameraPreset('full')}><RotateCcw size={11} /> RESET VIEW</button>
-                <button type="button" title="Toggle X-ray" className={`btn px-2 py-1.5 text-[9px] ${ui.xray ? 'btn-primary' : ''}`} onClick={() => sim.updateUi({ xray: !ui.xray })}><Eye size={11} /> X-RAY</button>
+                <button type="button" title="Reset camera" aria-label="Reset camera" className="btn px-2 py-1.5 text-[9px]" onClick={() => sim.setCameraPreset('full')}><RotateCcw size={11} /> <span className="hidden sm:inline">RESET VIEW</span></button>
+                <button type="button" title="Toggle X-ray" aria-label="Toggle X-ray" className={`btn px-2 py-1.5 text-[9px] ${ui.xray ? 'btn-primary' : ''}`} onClick={() => sim.updateUi({ xray: !ui.xray })}><Eye size={11} /> <span className="hidden sm:inline">X-RAY</span></button>
               </div>
 
               {/* floating annotation around the truck */}
               <div ref={annoLayer} className="pointer-events-none absolute inset-0 z-10 hidden will-change-transform md:block">
-                <div className="vq-float-slow absolute right-[3%] top-[30%] rounded-lg border border-champagne/25 bg-obsidian/65 px-2.5 py-1.5 backdrop-blur-sm">
+                <div className="vq-float-slow absolute bottom-[30%] right-[4%] rounded-lg border border-champagne/25 bg-obsidian/65 px-2.5 py-1.5 backdrop-blur-sm">
                   <div className="text-[8px] font-semibold uppercase tracking-[0.16em] text-champagne/80">Harvester module</div>
                   <div className="font-mono text-[11px] text-gold">{s.harvest.toFixed(3)} W <span className="text-[8px] text-muted">simulated</span></div>
                 </div>
-                <div className="vq-float absolute right-[6%] top-[46%] rounded-lg border border-emerald/25 bg-obsidian/65 px-2.5 py-1.5 backdrop-blur-sm" style={{ animationDelay: '-2.4s' }}>
+                <div className="vq-float absolute bottom-[15%] left-[4%] rounded-lg border border-emerald/25 bg-obsidian/65 px-2.5 py-1.5 backdrop-blur-sm" style={{ animationDelay: '-2.4s' }}>
                   <div className="text-[8px] font-semibold uppercase tracking-[0.16em] text-champagne/80">Energy flow</div>
                   <div className="font-mono text-[10px] text-electric">ROAD → SUSPENSION → HARVEST → BANK → 3.3 V</div>
                 </div>
@@ -402,17 +410,11 @@ export default function LandingHero() {
             </div>
           </div>
 
-          {/* desktop floating deck over the stage's lower-left corner */}
-          <div className="pointer-events-auto absolute bottom-3 left-3 z-30 hidden w-[330px] lg:block">
+          {/* progressive feature deck, below the stage so it never covers the truck */}
+          <div className="pointer-events-auto mt-3">
             {deck}
             <SequenceControls idx={idx} playing={playing} setPlaying={setPlaying} stepCard={stepCard} />
           </div>
-        </div>
-
-        {/* mobile / tablet deck below the stage */}
-        <div className="pointer-events-auto lg:hidden">
-          {deck}
-          <SequenceControls idx={idx} playing={playing} setPlaying={setPlaying} stepCard={stepCard} />
         </div>
       </div>
     </section>
@@ -421,7 +423,7 @@ export default function LandingHero() {
 
 function SequenceControls({ idx, playing, setPlaying, stepCard }) {
   return (
-    <div className="mt-2 flex max-w-[330px] items-center gap-1.5">
+    <div className="mt-2 flex flex-wrap items-center gap-1.5">
       <button type="button" aria-label="Previous card" className="btn px-2 py-1 text-[9px]" onClick={() => stepCard(-1)}><ArrowLeft size={11} /></button>
       <button type="button" className="btn px-2.5 py-1 text-[9px]" onClick={() => setPlaying((p) => !p)}>
         {playing ? <Pause size={11} /> : <Play size={11} />} {playing ? 'PAUSE SEQUENCE' : 'PLAY SEQUENCE'}

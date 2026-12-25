@@ -14,6 +14,7 @@ export default function CameraRig({ preset = 'full', nonce = 0, autoRotate = tru
   const animating = useRef(false);
   const appliedShake = useRef(new THREE.Vector3());
   const appliedParallax = useRef(new THREE.Vector3());
+  const appliedFit = useRef(new THREE.Vector3());
   const pSmooth = useRef({ x: 0, y: 0 });
   const pRight = useRef(new THREE.Vector3());
   const pUp = useRef(new THREE.Vector3());
@@ -51,6 +52,11 @@ export default function CameraRig({ preset = 'full', nonce = 0, autoRotate = tru
     if (appliedParallax.current.lengthSq() > 0) {
       camera.position.sub(appliedParallax.current);
       appliedParallax.current.set(0, 0, 0);
+    }
+    // undo previous narrow-stage framing offset
+    if (appliedFit.current.lengthSq() > 0) {
+      camera.position.sub(appliedFit.current);
+      appliedFit.current.set(0, 0, 0);
     }
 
     // --------- Scroll storytelling camera ---------
@@ -106,6 +112,14 @@ export default function CameraRig({ preset = 'full', nonce = 0, autoRotate = tru
         .addScaledVector(pUp.current, pSmooth.current.y * 0.45);
       camera.position.add(appliedParallax.current);
     }
+
+    // --------- Pull back in narrow stages so the whole truck stays in frame ---------
+    const aspect = state.size.width / Math.max(1, state.size.height);
+    const fit = Math.min(1.7, Math.max(1, 1.68 / Math.max(0.2, aspect)));
+    if (fit > 1.002) {
+      appliedFit.current.copy(camera.position).sub(c.target).multiplyScalar(fit - 1);
+      camera.position.add(appliedFit.current);
+    }
   });
 
   return (
@@ -120,7 +134,7 @@ export default function CameraRig({ preset = 'full', nonce = 0, autoRotate = tru
       zoomSpeed={0.7}
       rotateSpeed={0.55}
       minDistance={2.0}
-      maxDistance={17}
+      maxDistance={24}
       minPolarAngle={0.12}
       maxPolarAngle={Math.PI / 2 - 0.015}
       autoRotate={!!autoRotate && !storyRef && !reduced}

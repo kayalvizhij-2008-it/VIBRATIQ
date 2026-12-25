@@ -11,14 +11,14 @@ const clamp01 = (v) => Math.min(1, Math.max(0, v));
 /* ------------------------------- Panel --------------------------------- */
 export function Panel({ children, className = '', title, eyebrow, right, pad = 'panel-pad', ticks = false, ...rest }) {
   return (
-    <section className={`${pad} ${ticks ? 'corner-ticks' : ''} ${className}`} {...rest}>
+    <section className={`${pad} ${ticks ? 'corner-ticks' : ''} min-w-0 ${className}`} {...rest}>
       {(title || eyebrow || right) && (
-        <header className="mb-4 flex items-start justify-between gap-3">
+        <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             {eyebrow && <div className="label-xs mb-1">{eyebrow}</div>}
             {title && <h3 className="font-display truncate text-[15px] font-semibold tracking-wide text-offwhite">{title}</h3>}
           </div>
-          {right && <div className="flex shrink-0 items-center gap-2">{right}</div>}
+          {right && <div className="flex min-w-0 flex-wrap items-center gap-2">{right}</div>}
         </header>
       )}
       {children}
@@ -121,19 +121,19 @@ export function AnimatedNumber({ value, digits = 2, prefix = '', suffix = '', cl
 }
 
 /* -------------------------------- InfoTip ------------------------------ */
-export function InfoTip({ term, title, body, children, className = '', width = 'w-64' }) {
+export function InfoTip({ term, title, body, children, className = '', width = 'w-64', as = 'button' }) {
   const g = term ? GLOSSARY[term] : null;
   const t = title || g?.term || 'Definition';
   const b = body || g?.body || '';
+  const Trigger = as === 'span' ? 'span' : 'button';
   return (
     <span className={`group/tip relative inline-flex align-middle ${className}`}>
-      <button
-        type="button"
-        aria-label={`Definition: ${t}`}
+      <Trigger
+        {...(as === 'span' ? { role: 'img', 'aria-label': `Definition: ${t}` } : { type: 'button', 'aria-label': `Definition: ${t}` })}
         className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-champagne/30 text-champagne/80 transition-colors hover:border-champagne hover:bg-champagne/15 hover:text-gold focus:outline-none focus-visible:ring-1 focus-visible:ring-gold"
       >
         {children || <Info size={10} />}
-      </button>
+      </Trigger>
       <span className={`pointer-events-none invisible absolute bottom-full left-1/2 z-[70] mb-2 -translate-x-1/2 ${width} rounded-lg border border-champagne/30 bg-obsidian/95 p-3 text-left opacity-0 shadow-2xl backdrop-blur-md transition-all duration-150 group-hover/tip:visible group-hover/tip:opacity-100 group-focus-within/tip:visible group-focus-within/tip:opacity-100`}>
         <span className="block font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-gold">{t}</span>
         <span className="mt-1 block text-[11px] normal-case leading-relaxed tracking-normal text-offwhite/80">{b}</span>
@@ -259,7 +259,7 @@ export function MetricTile({
         <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
           {icon && <span style={{ color }}>{icon}</span>}
           {label}
-          {(info || term) && <InfoTip term={term} body={info} width="w-60" />}
+          {(info || term) && <InfoTip term={term} body={info} width="w-60" as={onClick ? 'span' : 'button'} />}
         </div>
         {kind && <span className="rounded border px-1.5 py-0.5 text-[8px] font-semibold uppercase tracking-[0.14em] text-muted">{kind}</span>}
       </div>

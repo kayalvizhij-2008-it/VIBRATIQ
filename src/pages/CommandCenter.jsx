@@ -119,7 +119,7 @@ export default function CommandCenter() {
       </div>
 
       {/* Controls + energy pathway */}
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+      <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
         <Panel title="Scenario & scheduler" eyebrow="SIMULATION CONTROL" ticks
           right={<SimulationControls compact />}
         >
@@ -168,7 +168,7 @@ export default function CommandCenter() {
       </div>
 
       {/* Ghost comparison + activity */}
-      <div className="mt-4 grid gap-4 lg:grid-cols-[1.25fr_1fr]">
+      <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[1.25fr_1fr]">
         <Panel title="Policy comparison — ghost cores" eyebrow="SAME SCENARIO · SAME START" ticks right={<Badge color={PALETTE.emerald}>VIBRATIQ vs REFERENCE</Badge>}>
           <GhostComparison chartHeight={150} />
         </Panel>
@@ -200,7 +200,7 @@ export default function CommandCenter() {
 
       {/* Quick access */}
       <Panel className="mt-4" title="Quick access" eyebrow="ALL ENGINES & MODULES" ticks>
-        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-2 xl:grid-cols-4">
           {modules.map((p) => (
             <button key={p.id} type="button" onClick={() => setPage(p.id)}
               className="group flex items-center gap-3 rounded-lg border border-champagne/12 bg-obsidian/40 px-3 py-2.5 text-left transition-all duration-500 hover:border-champagne/40 hover:bg-champagne/[0.05]">
