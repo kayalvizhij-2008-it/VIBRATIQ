@@ -33,9 +33,15 @@ function Shell({ children, height = 220, label, note, fallback }) {
     );
   }
   return (
-    <div className="relative overflow-hidden rounded-lg border border-champagne/12 bg-obsidian" style={{ height }}>
+    <div className="relative overflow-hidden rounded-lg border border-champagne/12 bg-obsidian" style={{ height, minHeight: height, width: '100%' }}>
       <SceneBoundary>
-        <Canvas dpr={[1, 1.5]} frameloop="always" camera={{ position: [0, 1.5, 5.4], fov: 40 }} gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}>
+        <Canvas
+          style={{ width: '100%', height: '100%', display: 'block' }}
+          dpr={[1, 1.5]} frameloop="always"
+          camera={{ position: [0, 1.5, 5.4], fov: 40 }}
+          gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+          onCreated={({ gl }) => { gl.setClearColor(0x000000, 0); }}
+        >
           <ambientLight intensity={0.55} />
           <directionalLight position={[4, 6, 5]} intensity={2.1} color={PALETTE.gold} />
           <directionalLight position={[-5, 2, -3]} intensity={1.2} color={PALETTE.emerald} />
