@@ -239,6 +239,8 @@ function Shell() {
   // Loading completes, then the intro plays once per browser session.
   const onLoaded = useCallback(() => {
     setBooted(true);
+    // Warm the home page chunk so the truck is ready when the intro fades.
+    import('./pages/CommandCenter.jsx').catch(() => {});
     let seen = false;
     try { seen = sessionStorage.getItem('vq_intro_seen') === '1'; } catch (e) { seen = false; }
     if (!seen) setIntro(true);

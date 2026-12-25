@@ -155,7 +155,8 @@ export default function CinematicIntro({ onDone }) {
       if (local >= 1) {
         if (!finished.current) {
           finished.current = true;
-          onDone && onDone();
+          // Hold briefly so the home truck renders behind the fading intro.
+          setTimeout(() => { onDone && onDone(); }, 450);
         }
         return;
       }
@@ -178,7 +179,7 @@ export default function CinematicIntro({ onDone }) {
     <motion.div
       className="fixed inset-0 z-[100] overflow-hidden bg-obsidian"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.35 } }}
+      exit={{ opacity: 0, transition: { duration: 0.9, ease: [0.22, 0.61, 0.36, 1] } }}
     >
       {supported ? (
         <Canvas
